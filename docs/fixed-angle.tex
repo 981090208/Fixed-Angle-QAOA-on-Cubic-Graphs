@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153A51}
+\definecolor{link}{HTML}{006567}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link]{hyperref}
+\hypersetup{pdftitle={Fixed angles for depth-three QAOA on cubic MaxCut},pdfauthor={981090208}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Cubic MaxCut \enspace / \enspace QAOA at depth three}}
+\fancyhead[R]{\small\textcolor{ink}{Research note \enspace / \enspace v1.0}}
+\fancyfoot[L]{\footnotesize\href{https://github.com/981090208/Fixed-Angle-QAOA-on-Cubic-Graphs}{github.com/981090208/Fixed-Angle-QAOA-on-Cubic-Graphs}}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\parttitle}[1]{\section*{\color{ink}#1}}
+\newcommand{\subt}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\par\nobreak\smallskip\noindent}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tref}{\theta_0}
+\newcommand{\opt}{\theta^\star}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\sref}[2]{\href{https://doi.org/#1}{#2}}
+\newtheorem*{thm}{Theorem}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries Fixed angles for depth-three QAOA\\[3pt] on cubic MaxCut\par}
+\medskip
+\noindent\href{https://github.com/981090208}{981090208}\hfill 21 December 2026\par
+\medskip
+\noindent
+The angles that maximize the cut probability on the infinite cubic tree give a sharp
+approximation guarantee on every finite cubic graph. We prove this for \emph{every}
+tree maximizer. Short cycles enter the proof in two ways. Odd cycles force some edges to remain
+uncut even at the classical optimum, and a low probability on one edge may be offset by
+higher probabilities on its neighbors. We quantify these effects separately.
+
+\subt{Statement}
+Let $G=(V,E)$ be a finite, nonempty, simple, unweighted 3-regular graph, possibly
+disconnected, and $m=|E|$. Put $C=\sum_{uv\in E}(1-Z_u Z_v)/2$ and $B=\sum_v X_v$.
+Starting from $|+\rangle^{\otimes |V|}$, apply $e^{-\ii\gamma_j C}$ followed by
+$e^{-\ii\beta_j B}$ for $j=1,2,3$. Define
+\[
+ F_G(\theta)=\langle C\rangle_\theta/m,\qquad
+ F_G^\star=\max_\theta F_G(\theta),\qquad
+ X_G=\operatorname{MaxCut}(G)/m .
+\]
+Write $q_e(\theta)$ for the cut probability on edge $e$. Let $t(\theta)$ be this probability
+at the central edge of the depth-three cubic tree neighborhood, which has 30 vertices.
+Set $\tau=\max_\theta t(\theta)$.
+
+\begin{thm}
+For every $\opt$ with $t(\opt)=\tau$,
+\[
+ \frac{F_G^\star}{X_G}\ \ge\ \frac{F_G(\opt)}{X_G}\ \ge\ \tau,
+ \qquad 0.7923984287635127<\tau\le 0.79239843 .
+\]
+Either ratio equals $\tau$ exactly when $G$ is bipartite and has girth at least eight.
+\end{thm}
+
+\noindent
+In particular, the guarantee is a ratio to the classical maximum cut. The number
+$0.7924$ is its rounded value. The proof also bounds the excess over $\tau X_G$ in
+terms of two graph statistics.
+
+\subt{Why a graph average matters}
+Delete one edge from each of two copies of $K_{3,3}$. Join the four exposed vertices across
+the two copies by two edges so as to obtain a bipartite cubic graph. At the rational
+setting $\tref$ below, the two new edges have cut probability about $0.627$, while the
+mean over all 18 edges is about $0.855$. The program \texttt{cross/obstruction.py} computes
+both values by exact state evolution. Even among bipartite graphs, a lower bound of
+$\tau$ on each individual edge would fail near the tree optimum.
+
+\subt{Reference angles}
+The six rational numbers used throughout are tangent coordinates, in layer order,
+\begin{align*}
+ (\tan(\gamma_j/2))_{j=1}^3&=(0.214115475,\ 0.421851979,\ 0.506068104),\\
+ (\tan\beta_j)_{j=1}^3&=(0.697357376,\ 0.494910459,\ 0.240132393).
+\end{align*}
+The global analysis on pp.~4--5 controls the difference between this reference and
+any exact maximizer, up to symmetries that preserve each edge probability.
+
+\newpage
+\parttitle{1. From local inequalities to the sharp ratio}
+For $p=2,3$, let $N_p(e)$ consist of the root edge $e$ and all edges with at least one
+endpoint at distance less than $p$ from an endpoint of $e$, together with their vertices.
+Keep the root unordered. Propagating the edge observable backwards through one mixer
+and one cost layer increases its support by at most one shell. Cost gates commute,
+so edges joining two vertices in the last shell do not enter. Thus $N_3(e)$ determines
+$q_e(\theta)$.
+
+\subt{Two local corrections}
+Let $W_k(e)$ be the multiset of final edges of walks starting with $e$ and taking $k$
+further steps without immediate reversal. Count $e$ once at $k=0$, and take both initial
+orientations at $k>0$. With $u_h(z)$ the indicator that the two ends of $h$ have the same
+color in a two-coloring $z$ of $N_3(e)$, define
+\[
+ d_e=\min_z\sum_{k=0}^3\omega_k\sum_{h\in W_k(e)}u_h(z),
+ \qquad \omega=(16,8,4,1).
+\]
+The four multisets have sizes $1,4,8,16$. Walk reversal exchanges the initial and
+final edges. Restricting a single maximum cut to every neighborhood therefore gives
+$\sum_e d_e\le (16+32+32+16)m(1-X_G)$.
+
+Index the 123 types of $N_2(e)$ by $i(e)$, and write $n_6(e)$ for the number of
+unoriented simple six-cycles through $e$. With the integers $a_i$ from
+\texttt{tree/score3/fixedp3.json}, set
+\[
+ A_e=a_{i(e)}+165n_6(e),\qquad
+ P_e=10^{-5}\left(4A_e-\sum_{h\sim e} A_h\right).
+\]
+Here $h\sim e$ ranges over the four adjacent edges, so $\sum_e P_e=0$.
+For each such $h$, $N_3(e)$ contains $N_2(h)$. Splitting a six-cycle through $h$ at its
+endpoint shared with $e$ into two paths of length three shows that the cycle is visible too.
+
+\subt{A quantitative bound}
+Call $e$ ordinary if $N_3(e)$ is neither a tree nor $K_4$, and write $r_G$ for the
+fraction of ordinary edges. The finite check on p.~3 and the angular estimate on p.~5 give
+\begin{align}
+ q_e(\tref)+d_e/200-P_e&\ge 0.79377 &&\text{for every ordinary edge},\label{eq:local}\\
+ |q_e(\opt)-q_e(\tref)|&<6\cdot10^{-6} &&\text{for every edge}.\label{eq:move}
+\end{align}
+Hence the corrected probability on each ordinary edge exceeds $\tau+0.00136$.
+On tree neighborhoods $d_e=P_e=0$ and $q_e(\opt)=\tau$. Summing yields
+\[
+ F_G(\opt)\ge\tau-0.48(1-X_G)+0.00136\,r_G
+\]
+when $G$ has no $K_4$ component, since $96/200=0.48$. On $K_4$ one has $X_G=2/3$
+and $F_G(\tref)>0.62090$ by direct evaluation. Since $3(0.79239843-0.62090+0.000006)
+<0.515$, weighting components by their edge counts gives in general
+\begin{equation}
+ F_G(\opt)-\tau X_G\ \ge\ (\tau-0.515)(1-X_G)+0.00136\,r_G .\label{eq:sharp}
+\end{equation}
+Equality at the claimed ratio requires $X_G=1$ and $r_G=0$. Bipartiteness excludes $K_4$,
+leaving only tree neighborhoods. A cycle of length at most seven appears in the neighborhood
+of each of its edges. Conversely, a collision in the depth-three expansion from an edge
+gives a cycle of length at most seven. Thus on bipartite graphs of girth at least eight,
+$F_G(\theta)=t(\theta)$ for all angles, proving both equality statements.
+
+\newpage
+\parttitle{2. A finite certificate for the edge probabilities}
+\subt{Enumeration}
+Let $A$ contain the endpoints of $e$ and their neighbors. Write $B_2$ for the second shell,
+$a=|A|\le6$, and $b=|B_2|\le8$. For each possible number $0,1,2$ of common neighbors
+of the endpoints, insert simple edges between first-shell vertices up to the degree constraints. Fill the residual first-shell degrees
+with a multiset of nonempty subsets of the first shell of size at most three, one subset
+for the neighbors of each new vertex. Quotienting by permutations preserving the
+unordered root gives the 123 two-layer types in the order of \texttt{tree/motifs.py}.
+
+For each type, the remaining edges have two descriptions. A simple graph $H$ gives the
+edges within $B_2$, and a multiset $\mathcal S$ of nonempty subsets of $B_2$ of size at most
+three gives the neighbors of third-shell vertices. For each $i\in B_2$ the constraint is
+\[
+ \deg_H(i)+\sum_{S\in\mathcal S}{\bf1}_{i\in S}=3-\deg_{N_2(e)}(i).
+\]
+Take one $H$ per orbit of the parent automorphism group acting on $B_2$, then one
+$\mathcal S$ per orbit of the stabilizer of $H$. This covers every possible neighborhood.
+Orbit sizes sum to $76\,999\,584$ extensions over all parents. There are $930\,449$ orbits.
+A count by Burnside's lemma imposes constant multiplicities on each orbit of
+subsets and includes each orbit of internal edges in full or not at all. Both counts agree
+for each parent. The total also appears in the quantum annealing analysis of Ref.~\cite{braida}.
+
+\subt{A second evaluation of the circuit}
+We describe the direct evaluation in \texttt{cross/strict.py}. For $x\in\{0,1\}^b$, start
+from $|+\rangle^{\otimes a}|x\rangle$ on $A\cup B_2$. Apply the first two cost phases on
+edges touching $A$, with the first mixer on $A\cup B_2$ and the second on $A$. Apply the
+last cost phase on edges touching the root endpoints and the last mixer on $A$.
+Write $u_x$ for this column. Gates on unused vertices after their last interaction cancel
+in the expectation. Summing over each outer bit in the initial state gives one cosine,
+so the root correlator is
+\begin{align*}
+ R_e=\frac{1}{2^b}\sum_{x,y}
+ &\operatorname{Re}\!\left[\langle u_x|Z_u Z_v|u_y\rangle
+ e^{-\ii\gamma_1(C_H(y)-C_H(x))}\right]\\[-2pt]
+ &{}\times\prod_{S\in\mathcal S}
+ \cos\!\left(\gamma_1\sum_{i\in S}(x_i-y_i)\right),\qquad q_e=(1-R_e)/2 .
+\end{align*}
+For the classical correction, fix the colors in $A\cup B_2$ and minimize each outer
+vertex's weighted uncut cost separately. Minimization over the fixed colors gives $d_e$.
+
+\subt{Rounding and the integer test}
+With $Q=2^{54}$, the computed integer $R$ satisfies $|R-QR_e|<4\,300\,000$.
+The derivation in \texttt{cross/NOTES.md} bounds each gate and each summation.
+For $v=10^5P_e$ the test for every ordinary type is
+\[
+ 50\,000(Q-R-4\,300\,000)+Q(500d_e-v)\ \ge\ 79\,377 Q.
+\]
+All $930\,447$ tests pass, which proves Eq.~\eqref{eq:local}. The first implementation
+contracts the inner spins in a different order and uses the grid $2^{-50}$. Both
+implementations use the same reference coordinates and transfer coefficients.
+\newpage
+\parttitle{3. Global maximization on the cubic tree}
+
+\subt{The tree polynomial}
+Use $\phi=(\gamma_1,4\beta_1,\gamma_2,4\beta_2,\gamma_3,4\beta_3)$. Immediately before
+the last mixer let $K$ be the real symmetric matrix with entries
+$K_{11}=\langle Z_uZ_v\rangle$, $K_{12}=\langle Z_uY_v\rangle=\langle Y_uZ_v\rangle$
+by reflection, and $K_{22}=\langle Y_uY_v\rangle$.
+Then $t=(1-v^\mathsf{T}Kv)/2$ for $v=(\cos 2\beta_3,\sin 2\beta_3)^\mathsf{T}$.
+Thus an upper bound $u$ for every final mixer is equivalent to
+\begin{equation}
+ K+(2u-1)I\succeq0 .\label{eq:psd}
+\end{equation}
+
+Each branch contributes the same conditional sum at a given vertex~\cite{basso}.
+For a paired ket and bra history $X=(x,x')$ of spins $\pm1$ before $r$ cost pulses, and
+a parent history $A=(a,a')$, put $M_j=e^{-\ii\beta_j X_{\rm P}}$ with Pauli matrix $X_{\rm P}$ and
+\begin{align*}
+ P_r(A,X)&=\prod_{j=1}^r e^{\ii\gamma_j(a_jx_j-a'_jx'_j)/2},\qquad
+ V_r(X)=\tfrac12\prod_{j<r}(M_j)_{x_{j+1},x_j}\overline{(M_j)_{x'_{j+1},x'_j}},\\
+ L_r(A)&=\sum_X P_r(A,X)V_r(X){\bf1}_{x_r=x'_r} L_{r-1}(X_{<r})^2,\qquad L_0=1.
+\end{align*}
+The indicator traces out the spin, and the square accounts for the branches.
+For $O\in\{Z,Y\}$ set $W_O(X)=V_3(X)L_3(X)^2 O_{x'_3,x_3}$.
+This gives $\sum_{X,A} W_O(X)W_{O'}(A)P_3(A,X)$.
+Exact evaluation gives $0.7923984287635127<t(\tref)<0.7923984287635129$.
+The bandwidths of the three entries in the first five coordinates are
+$(9,3,4,1,0)$, $(21,5,9,2,3)$ and $(25,7,12,3,4)$.
+A separate finite-field calculation checks all coefficients, including zeros.
+
+\subt{Covering the angles}
+Adding $\pi$ to $\gamma_j$ inserts $\prod_v Z_v$ since the graph is cubic. Moving it to
+the output flips the signs of mixer angles from that layer onward. Increasing any
+$\beta_j$ by $\pi/2$ inserts a global bit flip up to phase. Simultaneous angle reversal
+complex conjugates the state. All three operations preserve every edge probability,
+including the tree value by realization in a cubic graph of large girth. We can thus
+take $\gamma_j\in[-\pi/2,\pi/2]$, $\gamma_1\ge0$, and $4\beta_j$ modulo $2\pi$.
+
+Parametrize a quadrant by $\alpha=2\arctan z$ for $0\le z\le1$, allowing sign reversal
+and translation by $\pi$ as needed. For bandwidth $r$ and $|k|\le r$, expand
+\[
+ (1+z^2)^r e^{\ii k\alpha}=(1+\ii z)^{r+k}(1-\ii z)^{r-k}
+ =\sum_{j=0}^{2r} c_{jk} z^j(1-z)^{2r-j}.
+\]
+Dividing each row by $c_{j0}>0$ yields control values with nonnegative weights
+$c_{j0}z^j(1-z)^{2r-j}/(1+z^2)^r$ summing to one. Tensor products of these weights
+express $K$ as a convex combination of control matrices. Test Eq.~\eqref{eq:psd} on the
+controls, bisecting when needed. To allow entrywise error $\epsilon$ in each matrix,
+reduce the diagonal shift by $2\epsilon$ and round it down. The two diagonal entries
+and determinant are then tested with integer arithmetic.
+
+The $1\cdot4\cdot2\cdot4\cdot2=64$ charts give $1\,118$ terminal boxes. On $1\,112$ of
+them $t\le0.79239842876351<t(\tref)$. The remaining six satisfy $t\le0.79239843$.
+
+\newpage
+\parttitle{4. Every maximizing angle}
+
+\subt{From boxes to a stationary point}
+The six surviving boxes occupy one chart. For a reference coordinate $w$ there and a
+dyadic interval $[l,h]$, the tangent subtraction formula bounds angular distance by
+$2\max(|l-w|,|h-w|)/(1+lw)$. For the last mixer the maximizing direction
+$(\cos\phi_6,\sin\phi_6)$ is parallel to $(u,v)=(K_{22}-K_{11},-2K_{12})$ with positive
+orientation. Bound this vector in a rectangle using the controls and their errors.
+For $(c,s)=(\cos\phi_{6,0},\sin\phi_{6,0})$ the dot product $cu+sv$ is positive at all
+four corners. The signed ratio $(cv-su)/(cu+sv)$ is a weighted average of the corner
+ratios, so their maximum absolute value bounds the angular distance. Each coordinate
+is within $1.25\cdot10^{-4}$ of its reference value, after choosing a symmetry representative.
+
+Let $H=\nabla^2t(\phi_0)$ and use maximum absolute row sums for matrices and higher
+derivatives, summing over every index except the first. Exact differentiation at the
+reference gives six negative elimination pivots for $H$ and
+\[
+ \norm{\nabla t(\phi_0)}<10^{-8},\qquad \norm{H^{-1}}<22,\qquad
+ \norm{D^3t(\phi_0)}<12 .
+\]
+For the Fourier coefficients $c_k$ of the full six-variable score, a global fourth
+derivative bound is $\max_i\sum_k |c_k|\,|k_i|\,\|k\|_1^3<34\,000$.
+Taylor's formula on the ball $\norm{\phi-\phi_0}\le\rho=1/2000$ bounds the Hessian
+variation by $\eta=12\rho+17\,000\rho^2=0.01025$. Since $22\eta<1$, no Hessian becomes
+singular there. Negative definiteness persists, giving uniqueness up to the angle
+symmetries. A maximum exists by compactness and is stationary on the angle torus.
+Integrating the Hessian along the segment to this point yields
+\[
+ \norm{\phi^\star-\phi_0}\le \frac{22\cdot10^{-8}}{1-22\eta}<3\cdot10^{-7}.
+\]
+
+\subt{Returning to arbitrary cubic graphs}
+For the edge projector $\Pi$ propagated to a gate with generator $D$, the commutator
+bound is $|\partial_{\phi_j}q_e|\le2\sqrt{\operatorname{Var}D\operatorname{Var}\Pi}
+\le\sqrt{\operatorname{Var}D}$. In the initial product state the cut indicators of distinct
+edges are pairwise uncorrelated, so the first bound is $\sqrt{29}/2$.
+The later cost layers involve at most 13 and 5 edges. The three mixers involve at most
+14, 6 and 2 spins with generators $\sum X_v/4$. Using half the spectral range gives
+$|\nabla_\phi q_e|\le(2.7,3.5,6.5,1.5,2.5,0.5)$ componentwise.
+Their sum is $17.2$, proving Eq.~\eqref{eq:move} and completing the proof.
+
+\subt{Context and reproducibility}
+\small
+This result addresses degree three and depth three in the fixed-angle problem
+\cite{wl,wlyk,bink}. Q.~Qian and H.-M.~Yu
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4212}{posted a separate proof}
+on 20 December 2026 using cycle charges. Our archived Chinese note is dated 16 December
+2026. This is the document date, with the public record given by the repository history.
+OpenAI Codex assisted with the mathematics, code, verification and writing.
+
+\begingroup
+\renewcommand{\refname}{\normalsize\color{ink}References}
+\begin{thebibliography}{5}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{wl} J.~Wurtz and P.~J.~Love, \sref{10.1103/PhysRevA.103.042612}{Phys.\ Rev.\ A \textbf{103}, 042612 (2021)}.
+\bibitem{wlyk} J.~Wurtz and D.~Lykov, \sref{10.1103/PhysRevA.104.052419}{Phys.\ Rev.\ A \textbf{104}, 052419 (2021)}.
+\bibitem{bink} L.~Binkowski, \href{https://arxiv.org/abs/2609.27703}{arXiv:2609.27703 (2026)}, Conjecture 2.
+\bibitem{braida} A.~Braida, S.~Martiel, and I.~Todinca, \sref{10.1038/s41534-024-00832-x}{npj Quantum Inf.\ \textbf{10}, 40 (2024)}.
+\bibitem{basso} J.~Basso, E.~Farhi, K.~Marwaha, B.~Villalonga, and L.~Zhou, \sref{10.4230/LIPIcs.TQC.2022.7}{TQC 2022, LIPIcs \textbf{232}, 7 (2022)}.
+\end{thebibliography}
+\endgroup
+\end{document}
