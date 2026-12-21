@@ -1,5 +1,7 @@
 # 三正则图上三层 QAOA 的固定角度保证
 
+**Zhaoyang Song** · [Zenodo 归档 v1.0.0](https://zenodo.org/records/25478307) · [DOI 10.5281/zenodo.25478307](https://doi.org/10.5281/zenodo.25478307)
+
 [English](README.md) · [中文原始研究记录，16 页](docs/QAOA_fixed.pdf) · [英文证明，5 页](docs/fixed-angle.pdf) · [复核说明](VERIFY.md) · [复核结果](results/README.md)
 
 **把三正则树上任意一组最优角直接用于任意三正则图，都能达到同一个最坏近似比保证。恰好在围长至少为 8 的二分图上取等号。**
@@ -44,6 +46,14 @@ python verify.py --full --cc zig
 ```
 
 只检查有理参考角时，可运行 `python verify.py --local --cc zig`。完整复核还会重建树的傅里叶多项式，在连续角域中定位全部最优点，并检查误差界。详见[复核说明](VERIFY.md)和[整数运算说明](cross/NOTES.md)。
+
+## 引用与许可
+
+> Song, Z. (2026). *Fixed angles for depth-three QAOA on cubic MaxCut* (Version 1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25478307](https://doi.org/10.5281/zenodo.25478307)
+
+引用本次复核的版本时，请使用[版本 DOI](https://doi.org/10.5281/zenodo.25478307)。[通用 DOI](https://doi.org/10.5281/zenodo.25478306) 涵盖所有版本。GitHub 的引用信息来自 [CITATION.cff](CITATION.cff)。
+
+版权所有 © 2026 Zhaoyang Song。源代码采用 [MIT 许可证](LICENSE-MIT)，证明、文档和数据采用 [CC BY 4.0 许可](LICENSE-CC-BY-4.0)。详见[许可适用范围](LICENSE.md)。
 
 ## 研究记录和相关工作
 

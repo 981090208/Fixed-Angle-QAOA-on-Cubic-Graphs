@@ -1,5 +1,7 @@
 # Fixed angles for depth-three QAOA on cubic MaxCut
 
+**Zhaoyang Song** · [Zenodo v1.0.0](https://zenodo.org/records/25478307) · [DOI 10.5281/zenodo.25478307](https://doi.org/10.5281/zenodo.25478307)
+
 [中文说明](README.zh-CN.md) · [Proof in English, 5 pages](docs/fixed-angle.pdf) · [Original Chinese note, 16 pages](docs/QAOA_fixed.pdf) · [Verification guide](VERIFY.md) · [Reference outputs](results/README.md)
 
 **Every set of angles that maximizes the central-edge cut probability on the cubic tree gives the sharp depth-three approximation guarantee on every cubic graph.** The worst case occurs exactly on bipartite graphs of girth at least eight.
@@ -44,6 +46,14 @@ python verify.py --full --cc zig
 ```
 
 For a shorter check use `python verify.py --local --cc zig`. It only verifies the rational reference and the example. See the [verification guide](VERIFY.md) for other compilers, intermediate files and expected results. The [input file](tree/score3/fixedp3.json) contains tangent coordinates, 123 integer coefficients and the six-cycle weight. All graph representatives, probabilities, Fourier coefficients and angle subdivisions are regenerated.
+
+## Citation and licenses
+
+> Song, Z. (2026). *Fixed angles for depth-three QAOA on cubic MaxCut* (Version 1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25478307](https://doi.org/10.5281/zenodo.25478307)
+
+Use the [version DOI](https://doi.org/10.5281/zenodo.25478307) when citing the verified release. The [concept DOI](https://doi.org/10.5281/zenodo.25478306) covers all versions. [CITATION.cff](CITATION.cff) supplies the metadata for GitHub’s citation tool.
+
+Copyright © 2026 Zhaoyang Song. The source code is licensed under the [MIT License](LICENSE-MIT). The proofs, documentation and data are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). See [license scope](LICENSE.md).
 
 ## Research record
 

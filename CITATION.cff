@@ -1,16 +1,25 @@
 cff-version: 1.2.0
-message: "Citation metadata for the verification software and accompanying research note."
+message: >-
+  Please cite the archived software and proof using the version DOI.
+  The source code is licensed under MIT. The proofs, documentation and data
+  are licensed under CC BY 4.0.
 type: software
 title: "Fixed angles for depth-three QAOA on cubic MaxCut"
 authors:
-  - name: "981090208"
+  - family-names: "Song"
+    given-names: "Zhaoyang"
     website: "https://github.com/981090208"
 version: "1.0.0"
-date-released: 2026-12-21
+date-released: "2026-12-21"
+doi: "10.5281/zenodo.25478307"
+url: "https://zenodo.org/records/25478307"
 repository-code: "https://github.com/981090208/Fixed-Angle-QAOA-on-Cubic-Graphs"
-url: "https://github.com/981090208/Fixed-Angle-QAOA-on-Cubic-Graphs/releases/tag/v1.0.0"
+repository-artifact: "https://github.com/981090208/Fixed-Angle-QAOA-on-Cubic-Graphs/releases/tag/v1.0.0"
+commit: "e41eee9a427f300a87696008f39a1f28e7f5adf6"
+license-url: "https://github.com/981090208/Fixed-Angle-QAOA-on-Cubic-Graphs/blob/main/LICENSE.md"
 keywords:
   - QAOA
   - MaxCut
   - cubic graphs
+  - fixed-angle conjecture
   - computer-assisted proof
