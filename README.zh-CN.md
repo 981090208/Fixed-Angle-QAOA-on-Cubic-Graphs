@@ -1,6 +1,6 @@
 # 三正则图上三层 QAOA 的固定角度保证
 
-[English](README.md) · [中文原始研究记录，16 页](docs/QAOA_fixed.pdf) · [英文证明，5 页](docs/fixed-angle.pdf) · [复核说明](VERIFY.md)
+[English](README.md) · [中文原始研究记录，16 页](docs/QAOA_fixed.pdf) · [英文证明，5 页](docs/fixed-angle.pdf) · [复核说明](VERIFY.md) · [复核结果](results/README.md)
 
 **把三正则树上任意一组最优角直接用于任意三正则图，都能达到同一个最坏近似比保证。恰好在围长至少为 8 的二分图上取等号。**
 

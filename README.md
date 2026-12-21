@@ -1,6 +1,6 @@
 # Fixed angles for depth-three QAOA on cubic MaxCut
 
-[中文说明](README.zh-CN.md) · [Proof in English, 5 pages](docs/fixed-angle.pdf) · [Original Chinese note, 16 pages](docs/QAOA_fixed.pdf) · [Verification guide](VERIFY.md)
+[中文说明](README.zh-CN.md) · [Proof in English, 5 pages](docs/fixed-angle.pdf) · [Original Chinese note, 16 pages](docs/QAOA_fixed.pdf) · [Verification guide](VERIFY.md) · [Reference outputs](results/README.md)
 
 **Every set of angles that maximizes the central-edge cut probability on the cubic tree gives the sharp depth-three approximation guarantee on every cubic graph.** The worst case occurs exactly on bipartite graphs of girth at least eight.
 

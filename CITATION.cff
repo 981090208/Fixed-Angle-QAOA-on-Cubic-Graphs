@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Citation metadata for the verification software and accompanying research note."
+type: software
+title: "Fixed angles for depth-three QAOA on cubic MaxCut"
+authors:
+  - name: "981090208"
+    website: "https://github.com/981090208"
+version: "1.0.0"
+date-released: 2026-12-21
+repository-code: "https://github.com/981090208/Fixed-Angle-QAOA-on-Cubic-Graphs"
+url: "https://github.com/981090208/Fixed-Angle-QAOA-on-Cubic-Graphs/releases/tag/v1.0.0"
+keywords:
+  - QAOA
+  - MaxCut
+  - cubic graphs
+  - computer-assisted proof

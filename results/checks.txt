@@ -1,0 +1,68 @@
+Fixed angles for depth-three QAOA on cubic MaxCut
+21 December 2026 | Python 3.12.3, NumPy 2.4.6, Zig 0.14.1, Windows x86-64
+Source commit e1d9c39775107fdc1f90f12b86db50796c41d811
+Selected output from the 12 full-check stages. Independent steps ran concurrently.
+Build paths, per-region progress and most timings are omitted.
+
+> tree/run.py
+bipartite witness: 126 vertices, 189 edges, girth 10
+enumerated 6288 cores 930449 outer types 76999584 extensions
+min outside tree and K4 7937728566 at 929606 bipartite 7307 seconds 53.109
+exact rational tree, K4, offset (floors times 10^16) 7923984287635127 6209086021482988 5144694798456415
+all tests passed
+checked threshold 0.79239842876351 64 1118 528986
+located all maxima 6 decimals 10^-12 1195065937 [124651118, 58764905, 64543284, 63071314, 56383810, 93844007]
+independent control entries 17276
+exact direct and Fourier agree at 0.4750353336576962 bits 275
+exact direct and Fourier agree at 0.3405037772254428 bits 220
+PASS: cubic fixed-angle certificate incl. all maximizing angles and equality case
+
+> test_convolution.py
+PASS tree convolution: 24 signed sums and 18 rejection cases
+
+> cross/obstruction.py
+PASS integer bipartite example
+
+> tree/unsplit.py
+PASS: unrestricted convolution agrees on all 347,988 nonzero coefficients and all zeros
+
+> audit/test/treegrid.py
+agreement 268434181 4762800 entries 9.76 seconds
+agreement 268429141 4762800 entries 9.48 seconds
+agreement 268417801 4762800 entries 7.9 seconds
+PASS tree Fourier identity. Slots 4762800 nonzero 347988 primes 3
+
+> cross/export_d.py
+EXPORTED
+
+> audit/test/burnside.py
+common neighbours 0 parents 106 extensions 76992060 orbits 928979
+common neighbours 1 parents 14 extensions 7517 orbits 1463
+common neighbours 2 parents 3 extensions 7 orbits 7
+totals 123 76999584 930449 group orders {128: 1, 16: 4, 8: 10, 4: 14, 2: 57, 1: 37} seconds 0.335
+All 123 orbit counts agree with the archive.
+PASS Burnside count of rooted cubic neighbourhoods.
+
+> diagnostics/orbits_direct.py
+PASS explicit singleton factors and tuple exponents: 123 parents, 479 group elements, 95 cycle types, 930449 orbits.
+
+> cross/strict.py
+PASS integer cross-check, seconds 277.52
+
+> cross/angle.py
+witness F exact floor 1e20 79239842876351270948
+Second cover, coordinate maxima (10^-15): 124651117292 58764904417 64543283416 63071313672 56383809731 93843981425
+max per-entry error 535172 / 576460752303423488 maximum deviation (1e-15) 1195065924001
+PASS second tree check, seconds 420.21
+
+> audit/test/tree_jets.py
+Tree cut fraction from differentiated histories 0.7923984287635127
+Gate derivatives. Gradient maximum and third-derivative norm 9.803996535058767e-09 9.700203249372816
+Alternating signs of leading minors. Inverse row norm from cofactors 21.712737482323455
+PASS all 84 derivative values agree exactly, including the full Hessian and third derivatives.
+
+> audit/test/stationary.py
+Tree: all six optimality boxes, component radius <= 0.000125; six negative pivots.
+Reference gradient, inverse norm, M3, M4: 9.803996535058767284593982376E-9 21.71273748232345542898908058 9.700203249372816239872813596 12522.40857001962090688795826
+Displacement bound: 2.840542285345384118786313751E-7
+PASS global maximizer enclosure and uniform edge bound for all cubic graphs.

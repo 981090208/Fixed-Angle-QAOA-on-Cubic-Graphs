@@ -1,0 +1,14 @@
+{
+ "total": 930449,
+ "raw": 76999584,
+ "bipartite": 7307,
+ "scale": 18014398509481984,
+ "error_units": 4300000,
+ "minimum_lower_numerator": 1429934057987698119920,
+ "denominator": 1801439850948198400000,
+ "argmin": 929606,
+ "lower_bound_decimal": 0.7937728574368131,
+ "max_mismatch_units": 962095,
+ "tree_correlator": -10534763638581194,
+ "K4_correlator": -4356191484647731
+}
